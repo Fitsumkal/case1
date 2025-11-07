@@ -1,6 +1,6 @@
 // src/components/PortfolioList.js
 import React from "react";
-import PortfolioCard from "./PortfolioCard";
+import { Link } from "react-router-dom";
 
 const dummyPortfolios = [
   {
@@ -35,9 +35,39 @@ export default function PortfolioList() {
       <h1 className="text-4xl font-bold text-center mb-8 text-gray-800">
         Portfolio Showcase
       </h1>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {dummyPortfolios.map((portfolio) => (
-          <PortfolioCard key={portfolio.id} portfolio={portfolio} />
+          <Link
+            key={portfolio.id}
+            to={`/portfolio/${portfolio.id}`}
+            className="block bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden"
+          >
+            {/* Image */}
+            <div className="w-full h-56">
+              <img
+                src={portfolio.image}
+                alt={portfolio.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Text Content */}
+            <div className="p-4">
+              <h2 className="text-xl font-bold mb-2">{portfolio.name}</h2>
+              <p className="text-gray-600 text-sm">{portfolio.description}</p>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {portfolio.skills.map((skill, index) => (
+                  <span
+                    key={index}
+                    className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Link>
         ))}
       </div>
     </div>
